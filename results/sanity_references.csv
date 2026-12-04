@@ -1,0 +1,4 @@
+reference,n,fid,note,accuracy,mean_confidence
+real_train_vs_real_test (floor),1000,9.742303670897854,"FID vs Gaussian fitted to all 10,000 real test images; biased for small n, compare only at equal n and with this classifier",,
+uniform_noise (ceiling),1000,1368.782631499507,"FID vs Gaussian fitted to all 10,000 real test images; biased for small n, compare only at equal n and with this classifier",,
+real_test_classifier,1000,,first N real test images,0.927,0.9494522213935852

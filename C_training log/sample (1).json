@@ -1,0 +1,1 @@
+{"sample_sec_batch": 0.2544667720794678, "write_sec_per_image": 0.0038694553077220917, "decode_sec_per_image": 0.00010658800601959229, "total_sec_per_image": 0.003976043313741684, "n_sequential_steps": 49, "temperature": 1.0}

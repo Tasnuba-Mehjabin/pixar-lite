@@ -1,0 +1,2 @@
+best_epoch,val_acc,test_acc,n_train,n_val,n_test
+9,0.9274,0.9259,55000,5000,10000

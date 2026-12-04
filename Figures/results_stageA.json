@@ -1,0 +1,60 @@
+{
+  "dataset": "fashion",
+  "run_name": "fashion_L10_C96",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "n_params": 1958144,
+  "config": {
+    "drive_dir": "/content/drive/MyDrive/PixAR-Lite",
+    "data_root": "/content/data",
+    "dataset": "fashion",
+    "smoke_test": false,
+    "seed": 0,
+    "channels": 96,
+    "n_layers": 10,
+    "first_kernel": 7,
+    "kernel": 3,
+    "embed_dim": 32,
+    "label_drop": 0.1,
+    "epochs": 25,
+    "batch_size": 128,
+    "lr": 0.001,
+    "warmup_steps": 500,
+    "min_lr_frac": 0.01,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "amp": true,
+    "ckpt_every": 500,
+    "log_every": 200,
+    "max_hours": 2.5,
+    "alt_temperature": 0.8,
+    "sample_amp": true,
+    "hole_size": 10,
+    "hole_margin": 2,
+    "inpaint_use_labels": false,
+    "n_inpaint_eval": 128,
+    "run_name": "fashion_L10_C96"
+  },
+  "best_epoch": 25,
+  "epochs_trained": 25,
+  "mean_epoch_seconds": 138.82824652671815,
+  "total_train_minutes": 57.84510271946589,
+  "test_bpd_conditional": 2.7400831852576424,
+  "test_bpd_unconditional": 2.771744261289162,
+  "uniform_baseline_bpd": 8.0,
+  "nll_is_exact": true,
+  "sample_seconds_batch64_T1": 52.97627377510071,
+  "sample_ms_per_image_T1": 827.7542777359486,
+  "inpainting": {
+    "TOP": {
+      "hole_bpd": 3.9521327677072993,
+      "mae": 0.15541145474303003
+    },
+    "BOTTOM": {
+      "hole_bpd": 3.727928616805904,
+      "mae": 0.11328032998477712
+    }
+  },
+  "best_checkpoint": "/content/drive/MyDrive/PixAR-Lite/stageA/fashion_L10_C96/best.pt",
+  "code_dir": "/content/drive/MyDrive/PixAR-Lite/code"
+}
