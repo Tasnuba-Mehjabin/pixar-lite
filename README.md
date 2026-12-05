@@ -93,7 +93,7 @@ The project is organised as five notebooks that pass results to each other throu
 
 <div align="center">
 
-<img src="assets/pipeline_overview.svg" alt="PixAR-Lite pipeline: Fashion-MNIST feeds Stage A (Gated PixelCNN, 784 steps), Stage B (VAE with PixelCNN decoder) and Stage C (VQ-VAE, 7x7 code grid, code writer, decoder); all three are scored by the Stage D evaluation." width="900">
+<img src="assets/pixar_lite_pipeline_drawio.svg" alt="PixAR-Lite pipeline: Fashion-MNIST feeds Stage A (Gated PixelCNN, 784 steps), Stage B (VAE with PixelCNN decoder) and Stage C (VQ-VAE, 7x7 code grid, code writer, decoder); all three are scored by the Stage D evaluation." width="900">
 
 </div>
 
