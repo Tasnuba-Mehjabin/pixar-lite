@@ -184,33 +184,47 @@ FID drop when the model must continue from its own output after keeping **no** r
 
 | | |
 | --- | --- |
-| **Pixel model samples** (unconditional and class-conditional) | **Exposure-bias hand-off curves** (RQ1) |
-| <img src="assets/figures/fig03_pixelcnn_samples.png" alt="PixelCNN samples" width="420"> | <img src="assets/figures/fig07_exposure_bias_handoff.png" alt="Hand-off drop against fraction of real positions" width="420"> |
+| **Pixel model samples** (class-conditional) | **Exposure-bias hand-off curves** (RQ1) |
+| <img src="Figures/samples_cond_T1.0.png" alt="Class-conditional PixelCNN samples" width="420"> | <img src="Figures/d2_rq1_handoff_drop.png" alt="Hand-off drop against fraction of real positions" width="420"> |
 | **Speed vs. FID trade-off** (RQ2) | **Inpainting examples** (RQ5) |
-| <img src="assets/figures/fig10_speed_vs_fid.png" alt="Sampling time against FID" width="420"> | <img src="assets/figures/fig09_inpainting.png" alt="Inpainting examples" width="420"> |
+| <img src="Figures/final_tradeoff_time_vs_fid.png" alt="Sampling time against FID" width="420"> | <img src="Figures/d1_inpaint_s10_top.png" alt="Inpainting examples, 10x10 hole at the top" width="420"> |
 
 <details>
-<summary><b>More figures</b> (blind spot, Stage B curves, VQ-VAE codes, scheduled sampling)</summary>
+<summary><b>More figures</b> (blind spot, unconditional samples, Stage B, VQ-VAE codes, scheduled sampling, more inpainting)</summary>
 
 <br>
 
-**Blind-spot test and training curves (Stage A)**
-<img src="assets/figures/fig02_blind_spot.png" alt="Blind spot comparison and training curves" width="760">
+**Blind-spot test (Stage A)**
+<img src="Figures/receptive_field.png" alt="Gated two-stack vs plain masked-conv receptive field" width="760">
+
+**Stage A training curves**
+<img src="Figures/bpd_curves.png" alt="Gated PixelCNN bits per dimension curves" width="560">
+
+**Unconditional samples**
+<img src="Figures/samples_uncond_T1.png" alt="Unconditional PixelCNN samples" width="560">
 
 **Stage B training curves (KL, reconstruction, bound)**
-<img src="assets/figures/fig04_stageB_curves.png" alt="Stage B training curves" width="760">
+<img src="Figures/curves_group1_fixes.png" alt="Stage B: baseline vs strong decoder" width="760">
+<img src="Figures/curves_group2_beta_sweep.png" alt="Stage B: beta sweep" width="760">
 
-**Stage B diagnostics (reconstructions, prior samples, interpolation)**
-<img src="assets/figures/fig05_stageB_diagnostics.png" alt="Stage B diagnostics" width="760">
+**Stage B diagnostics (reconstructions vs prior samples)**
+<img src="Figures/strong_beta1_prior_vs_posterior.png" alt="Stage B reconstructions and prior samples" width="760">
+<img src="Figures/strong_beta1_interpolation.png" alt="Stage B latent interpolation" width="760">
 
-**VQ-VAE code usage and 7×7 writer samples**
-<img src="assets/figures/fig06_vqvae_codes_and_samples.png" alt="Code usage and samples from the 7x7 conv writer" width="760">
+**VQ-VAE code usage**
+<img src="Figures/code_usage_histograms.png" alt="Code usage histograms for all grid and codebook sizes" width="760">
+
+**VQ-VAE 7×7 conv writer samples**
+<img src="Figures/samples_g7_k128_convprior.png" alt="Samples from the 7x7 conv writer" width="460">
 
 **Scheduled sampling against the original writer**
-<img src="assets/figures/fig08_scheduled_sampling.png" alt="Scheduled sampling comparison" width="760">
+<img src="Figures/d2_scheduled_sampling.png" alt="Scheduled sampling comparison" width="760">
+
+**Inpainting: bottom hole and larger 14×14 holes**
+<img src="Figures/d1_inpaint_s10_bottom.png" alt="Inpainting, 10x10 hole at the bottom" width="760">
+<img src="Figures/d1_inpaint_s14_middle.png" alt="Inpainting, 14x14 hole in the middle" width="760">
 
 </details>
-
 ---
 
 ## 8. Repository Structure
