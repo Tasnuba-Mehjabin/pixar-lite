@@ -93,7 +93,7 @@ The project is organised as five notebooks that pass results to each other throu
 
 <div align="center">
 
-<img src="assets/pipeline_overview.webp" alt="PixAR-Lite full pipeline: Stages A, B, C, D1 and D2." width="860">
+<img src="assets/pipeline-animation.svg" alt="Animated plain-language walkthrough of the full PixAR-Lite pipeline: data, Stages A, B, C and D." width="860">
 
 </div>
 
