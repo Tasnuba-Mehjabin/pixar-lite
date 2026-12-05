@@ -25,13 +25,12 @@
 5. [Research Questions](#5-research-questions)
 6. [Key Results](#6-key-results)
 7. [Figures](#7-figures)
-8. [Repository Structure](#8-repository-structure)
-9. [Getting Started](#9-getting-started)
-10. [Evaluation Protocol](#10-evaluation-protocol)
-11. [Limitations](#11-limitations)
-12. [Future Work](#12-future-work)
-13. [Citation](#13-citation)
-14. [References](#14-references)
+8. [Getting Started](#9-getting-started)
+9. [Evaluation Protocol](#10-evaluation-protocol)
+10. [Limitations](#11-limitations)
+11. [Future Work](#12-future-work)
+12. [Citation](#13-citation)
+13. [References](#14-references)
 ---
 
 ## 1. Overview
@@ -225,45 +224,7 @@ FID drop when the model must continue from its own output after keeping **no** r
 </details>
 ---
 
-## 8. Repository Structure
-
-```text
-pixar-lite/
-├── README.md
-├── LICENSE
-├── assets/
-│   ├── idea-animation.svg        # animated overview of the whole idea
-│   ├── pipeline_overview.webp    # full pipeline diagram
-│   └── figures/                  # figures from the report
-├── notebooks/
-│   ├── Stage_A_PixelCNN.ipynb
-│   ├── Stage_B_VAE_PixelCNN_Decoder.ipynb
-│   ├── Stage_C_VQVAE_and_Code_Writers.ipynb
-│   ├── Stage_D1_Eval_Tools_and_Pixel_Model.ipynb
-│   └── Stage_D2_Code_Hybrids_and_Final_Comparison.ipynb
-├── src/
-│   ├── gated_pixelcnn.py         # written by Stage A
-│   ├── stageA_helpers.py         # written by Stage A
-│   ├── stageC_helpers.py         # written by Stage C
-│   └── stage_d_shared.py         # written by D1: classifier, features, FID
-├── results/
-│   ├── results_stageB.csv
-│   ├── results_stageC.csv
-│   ├── d1_handoff_pixel.csv
-│   ├── d1_inpainting.csv
-│   ├── d1_pixel_summary.csv
-│   ├── d2_handoff_codes.csv
-│   ├── d2_handoff_all_drop.csv
-│   ├── d2_handoff_summary.csv
-│   ├── d2_scheduled_sampling.csv
-│   └── final_table.csv
-└── report/
-    └── PixAR-Lite_report.pdf
-```
-
----
-
-## 9. Getting Started
+## 8. Getting Started
 
 ### Requirements
 
