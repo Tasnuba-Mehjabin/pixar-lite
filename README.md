@@ -88,13 +88,29 @@ The short animation below shows the whole idea: compress a real image into codes
 
 ## 4. Pipeline
 
-The project is organised as five notebooks that pass results to each other through Google Drive. Run them in this order: A → D1 → B → C → D2.
+The project is five notebooks that pass results to each other through Google Drive. Run them in this order: **A → D1 → B → C → D2**.
+
+<div align="center">
+
+<img src="assets/pipeline-doodle.svg" alt="PixAR-Lite in one picture: the closet of Fashion-MNIST photos, the slow pixel painter (Stage A), the squash-and-redraw VAE (Stage B), the 7x7 code grid with a fast code writer (Stage C), and the judges (Stage D)." width="900">
+
+</div>
 
 <div align="center">
 
 <img src="assets/pixar_lite_pipeline_drawio.svg" alt="PixAR-Lite pipeline: Fashion-MNIST feeds Stage A (Gated PixelCNN, 784 steps), Stage B (VAE with PixelCNN decoder) and Stage C (VQ-VAE, 7x7 code grid, code writer, decoder); all three are scored by the Stage D evaluation." width="900">
 
 </div>
+
+| Order | Notebook | What it does | Output passed on |
+| :-: | --- | --- | --- |
+| 1 | **Stage A** | Trains the pixel-level Gated PixelCNN. It writes 784 pixels one by one: sharp, but slow (0.77 s per image). | Checkpoint, test bpd (2.772 unconditional) |
+| 2 | **Stage D1** | Builds the shared evaluation tools (classifier-feature FID, hand-off test, inpainting) and runs the pixel-model tests. | Classifier, FID reference, pixel baseline |
+| 3 | **Stage B** | Trains the VAE with a PixelCNN decoder and tests for posterior collapse (RQ3). | Checkpoints, KL and bound curves |
+| 4 | **Stage C** | Trains the VQ-VAE (4×4, 7×7 and 14×14 grids; K = 32, 128, 512), then the code writers (conv PixelCNN and small Transformer) that write the code grid. | Codebooks, decoders, writers |
+| 5 | **Stage D2** | Runs the code-level tests (hand-off, scheduled sampling, inpainting) and builds the final speed-vs-FID table. | Results table, final figures |
+
+**Headline result:** a 7×7 code grid means the writer takes 49 steps instead of 784. This gives 5.5 ms per image instead of 0.77 s (about 140× faster), with FID 96 against 404 for the pixel model (142 if pixels are sampled instead of taking the mean).
 
 ### Stage summary
 
