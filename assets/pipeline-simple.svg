@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" role="img"><title>PixAR-Lite pipeline: every step in order</title>
+<style>text{font-family:Segoe UI,Helvetica,Arial,sans-serif}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<rect width="980" height="600" rx="14" fill="#fff" stroke="#d1d5db"/>
+<text x="490" y="36" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">PixAR-Lite pipeline: every step, in order</text>
+<text x="490" y="58" font-size="13" fill="#6b7280" text-anchor="middle">Read the top row left to right, then continue on the second row.</text>
+<rect x="30" y="80" width="200" height="190" rx="10" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<circle cx="54" cy="106" r="15" fill="#374151"/><text x="54" y="111" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="77" y="111" font-size="13.5" font-weight="700" fill="#374151">Data</text>
+<text x="44" y="142" font-size="12" fill="#374151">60,000 clothing photos</text>
+<text x="44" y="159" font-size="12" fill="#374151">28×28 grayscale pixels</text>
+<text x="44" y="176" font-size="12" fill="#374151">Split: 55k train, 5k val,</text>
+<text x="44" y="193" font-size="12" fill="#374151">10k test</text>
+<path d="M44 208H216" stroke="#374151" stroke-opacity=".35"/><text x="44" y="224" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="44" y="241" font-size="11.5" font-weight="700" fill="#374151">Real images to</text>
+<text x="44" y="257" font-size="11.5" font-weight="700" fill="#374151">learn from</text>
+<path d="M231 175H265" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="266" y="80" width="200" height="190" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<circle cx="290" cy="106" r="15" fill="#c2410c"/><text x="290" y="111" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="313" y="111" font-size="13.5" font-weight="700" fill="#c2410c">Pixel model</text>
+<text x="280" y="142" font-size="12" fill="#374151">Gated PixelCNN draws a</text>
+<text x="280" y="159" font-size="12" fill="#374151">picture one pixel at a time.</text>
+<text x="280" y="176" font-size="12" fill="#374151">Trained on real pixels</text>
+<text x="280" y="193" font-size="12" fill="#374151">(teacher forcing).</text>
+<path d="M280 208H452" stroke="#c2410c" stroke-opacity=".35"/><text x="280" y="224" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="280" y="241" font-size="11.5" font-weight="700" fill="#c2410c">Exact score: 2.77 bpd</text>
+<text x="280" y="257" font-size="11.5" font-weight="700" fill="#c2410c">784 steps · 0.77 s/image</text>
+<path d="M467 175H501" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="502" y="80" width="200" height="190" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="526" cy="106" r="15" fill="#7c3aed"/><text x="526" y="111" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<text x="549" y="111" font-size="13.5" font-weight="700" fill="#7c3aed">VAE + PixelCNN</text>
+<text x="516" y="142" font-size="12" fill="#374151">Shrinks the image to a few</text>
+<text x="516" y="159" font-size="12" fill="#374151">numbers z; a PixelCNN</text>
+<text x="516" y="176" font-size="12" fill="#374151">redraws it. Tests if z is</text>
+<text x="516" y="193" font-size="12" fill="#374151">ignored (collapse, RQ3).</text>
+<path d="M516 208H688" stroke="#7c3aed" stroke-opacity=".35"/><text x="516" y="224" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="516" y="241" font-size="11.5" font-weight="700" fill="#7c3aed">No collapse seen;</text>
+<text x="516" y="257" font-size="11.5" font-weight="700" fill="#7c3aed">best bound at β = 2</text>
+<path d="M703 175H737" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="738" y="80" width="200" height="190" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="762" cy="106" r="15" fill="#1d4ed8"/><text x="762" y="111" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">C1</text>
+<text x="785" y="111" font-size="13.5" font-weight="700" fill="#1d4ed8">Compress (VQ-VAE)</text>
+<text x="752" y="142" font-size="12" fill="#374151">Encoder + codebook turn</text>
+<text x="752" y="159" font-size="12" fill="#374151">28×28 into an H×H grid of</text>
+<text x="752" y="176" font-size="12" fill="#374151">codes (4×4, 7×7, 14×14).</text>
+<text x="752" y="193" font-size="12" fill="#374151">Decoder rebuilds it.</text>
+<path d="M752 208H924" stroke="#1d4ed8" stroke-opacity=".35"/><text x="752" y="224" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="752" y="241" font-size="11.5" font-weight="700" fill="#1d4ed8">Code grids = training</text>
+<text x="752" y="257" font-size="11.5" font-weight="700" fill="#1d4ed8">data for the writer</text>
+<rect x="30" y="320" width="200" height="190" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="54" cy="346" r="15" fill="#1d4ed8"/><text x="54" y="351" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">C2</text>
+<text x="77" y="351" font-size="13.5" font-weight="700" fill="#1d4ed8">Write the codes</text>
+<text x="44" y="382" font-size="12" fill="#374151">Code writer (conv or</text>
+<text x="44" y="399" font-size="12" fill="#374151">Transformer) learns the</text>
+<text x="44" y="416" font-size="12" fill="#374151">grids, writes new ones,</text>
+<text x="44" y="433" font-size="12" fill="#374151">decoder paints the image.</text>
+<path d="M44 448H216" stroke="#1d4ed8" stroke-opacity=".35"/><text x="44" y="464" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="44" y="481" font-size="11.5" font-weight="700" fill="#1d4ed8">7×7 grid: 49 steps,</text>
+<text x="44" y="497" font-size="11.5" font-weight="700" fill="#1d4ed8">5.5 ms/image (140× faster)</text>
+<path d="M231 415H265" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="266" y="320" width="200" height="190" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+<circle cx="290" cy="346" r="15" fill="#047857"/><text x="290" y="351" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">D1</text>
+<text x="313" y="351" font-size="13.5" font-weight="700" fill="#047857">Test tools + pixel</text>
+<text x="280" y="382" font-size="12" fill="#374151">Shared classifier + FID.</text>
+<text x="280" y="399" font-size="12" fill="#374151">Hand-off curve (RQ1).</text>
+<text x="280" y="416" font-size="12" fill="#374151">Inpainting a hole (RQ5).</text>
+<text x="280" y="433" font-size="12" fill="#374151">Needs only Stage A.</text>
+<path d="M280 448H452" stroke="#047857" stroke-opacity=".35"/><text x="280" y="464" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="280" y="481" font-size="11.5" font-weight="700" fill="#047857">Saved tools + pixel</text>
+<text x="280" y="497" font-size="11.5" font-weight="700" fill="#047857">results for D2</text>
+<path d="M467 415H501" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="502" y="320" width="200" height="190" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+<circle cx="526" cy="346" r="15" fill="#047857"/><text x="526" y="351" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">D2</text>
+<text x="549" y="351" font-size="13.5" font-weight="700" fill="#047857">Code hybrids</text>
+<text x="516" y="382" font-size="12" fill="#374151">Hand-off per grid (RQ1).</text>
+<text x="516" y="399" font-size="12" fill="#374151">Conv vs Transformer (RQ4).</text>
+<text x="516" y="416" font-size="12" fill="#374151">Scheduled sampling.</text>
+<text x="516" y="433" font-size="12" fill="#374151">Speed vs quality (RQ2).</text>
+<path d="M516 448H688" stroke="#047857" stroke-opacity=".35"/><text x="516" y="464" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="516" y="481" font-size="11.5" font-weight="700" fill="#047857">Hand-off, speed and</text>
+<text x="516" y="497" font-size="11.5" font-weight="700" fill="#047857">FID results</text>
+<path d="M703 415H737" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="738" y="320" width="200" height="190" rx="10" fill="#f9fafb" stroke="#111827" stroke-width="2"/>
+<circle cx="762" cy="346" r="15" fill="#111827"/><text x="762" y="351" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">★</text>
+<text x="785" y="351" font-size="13.5" font-weight="700" fill="#111827">Final comparison</text>
+<text x="752" y="382" font-size="12" fill="#374151">One table: A vs B vs C.</text>
+<text x="752" y="399" font-size="12" fill="#374151">Answers to RQ1 to RQ5.</text>
+<text x="752" y="416" font-size="12" fill="#374151">Shorter code lists give</text>
+<text x="752" y="433" font-size="12" fill="#374151">less error build-up.</text>
+<path d="M752 448H924" stroke="#111827" stroke-opacity=".35"/><text x="752" y="464" font-size="10" font-weight="700" fill="#6b7280">OUTPUT</text>
+<text x="752" y="481" font-size="11.5" font-weight="700" fill="#111827">Evidence, not proof;</text>
+<text x="752" y="497" font-size="11.5" font-weight="700" fill="#111827">single seed</text>
+<path d="M838 270V295H130V318" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<text x="30" y="568" font-size="12.5" font-weight="700" fill="#111827">Run order in Colab:</text>
+<rect x="170" y="551" width="50" height="24" rx="12" fill="#c2410c"/><text x="195" y="568" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<path d="M222 563H246" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="248" y="551" width="50" height="24" rx="12" fill="#047857"/><text x="273" y="568" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">D1</text>
+<path d="M300 563H324" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="326" y="551" width="50" height="24" rx="12" fill="#7c3aed"/><text x="351" y="568" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<path d="M378 563H402" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="404" y="551" width="50" height="24" rx="12" fill="#1d4ed8"/><text x="429" y="568" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<path d="M456 563H480" stroke="#6b7280" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="482" y="551" width="50" height="24" rx="12" fill="#047857"/><text x="507" y="568" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">D2</text>
+<text x="570" y="568" font-size="12" fill="#6b7280">D1 saves the shared tools that D2 reuses.</text>
+</svg>
