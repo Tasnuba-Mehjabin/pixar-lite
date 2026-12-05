@@ -92,16 +92,11 @@ The project is five notebooks that pass results to each other through Google Dri
 
 <div align="center">
 
-<img src="assets/pipeline-doodle.svg" alt="PixAR-Lite in one picture: the closet of Fashion-MNIST photos, the slow pixel painter (Stage A), the squash-and-redraw VAE (Stage B), the 7x7 code grid with a fast code writer (Stage C), and the judges (Stage D)." width="900">
+<img src="assets/pixar_lite_pipeline_doodle_v2.svg" alt="PixAR-Lite in one picture: the closet of Fashion-MNIST photos, the slow pixel painter (Stage A), the squash-and-redraw VAE (Stage B), the 7x7 code grid with a fast code writer (Stage C), and the judges (Stage D)." width="900">
 
 </div>
 
-<div align="center">
-
-<img src="assets/pixar_lite_pipeline_drawio.svg" alt="PixAR-Lite pipeline: Fashion-MNIST feeds Stage A (Gated PixelCNN, 784 steps), Stage B (VAE with PixelCNN decoder) and Stage C (VQ-VAE, 7x7 code grid, code writer, decoder); all three are scored by the Stage D evaluation." width="900">
-
-</div>
-
+### Stage summary
 | Order | Notebook | What it does | Output passed on |
 | :-: | --- | --- | --- |
 | 1 | **Stage A** | Trains the pixel-level Gated PixelCNN. It writes 784 pixels one by one: sharp, but slow (0.77 s per image). | Checkpoint, test bpd (2.772 unconditional) |
@@ -111,17 +106,6 @@ The project is five notebooks that pass results to each other through Google Dri
 | 5 | **Stage D2** | Runs the code-level tests (hand-off, scheduled sampling, inpainting) and builds the final speed-vs-FID table. | Results table, final figures |
 
 **Headline result:** a 7×7 code grid means the writer takes 49 steps instead of 784. This gives 5.5 ms per image instead of 0.77 s (about 140× faster), with FID 96 against 404 for the pixel model (142 if pixels are sampled instead of taking the mean).
-
-### Stage summary
-
-| Stage | What it builds | Needs | Key outputs |
-| :---: | --- | --- | --- |
-| **A** | Gated PixelCNN (Mask A on the first layer, Mask B after, two stacks to remove the blind spot). Class-conditional through label dropout. | Real images | Exact bits per dimension (bpd), samples, conditional images |
-| **B** | Plain VAE (blurry baseline) and VAE with a PixelCNN decoder. KL annealing, free bits and a β sweep. | Real images | ELBO bound, KL curves, active units |
-| **C** (step 1) | VQ-VAE with EMA codebook updates, commitment loss and dead-code restarts. Grids 4×4, 7×7, 14×14; codebooks K = 32, 128, 512. | Real images | Encoder, decoder, codebook, H×H code grids |
-| **C** (step 2) | Two code writers: masked-convolution PixelCNN and a small causal Transformer. | Code grids only | New code grids, then new images via the same decoder |
-| **D1** | Shared evaluation module (classifier and classifier-feature FID), pixel-side hand-off curve, inpainting. | Stage A | RQ1 (pixel side), RQ5 |
-| **D2** | Code-side hand-off, writer comparison, scheduled sampling, speed vs. FID, final table. | Stage C | RQ1 (code side), RQ2, RQ4, final comparison |
 
 ---
 
