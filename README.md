@@ -89,11 +89,11 @@ The short animation below shows the whole idea: compress a real image into codes
 
 ## 4. Pipeline
 
-The project is organised as five notebooks that pass results to each other through Google Drive.
+The project is organised as five notebooks that pass results to each other through Google Drive. Run them in this order: A → D1 → B → C → D2.
 
 <div align="center">
 
-<img src="assets/pipeline-animation.svg" alt="Animated plain-language walkthrough of the full PixAR-Lite pipeline: data, Stages A, B, C and D." width="860">
+<img src="assets/pipeline_overview.svg" alt="PixAR-Lite pipeline: Fashion-MNIST feeds Stage A (Gated PixelCNN, 784 steps), Stage B (VAE with PixelCNN decoder) and Stage C (VQ-VAE, 7x7 code grid, code writer, decoder); all three are scored by the Stage D evaluation." width="900">
 
 </div>
 
