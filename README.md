@@ -81,7 +81,7 @@ The short animation below shows the whole idea: compress a real image into codes
 
 <div align="center">
 
-<img src="assets/idea-animation.svg" alt="Animation of the PixAR-Lite idea: real image, encoder and quantizer, code grid, code writer writing a new grid one code at a time, decoder, new image." width="860">
+<img src="assets/pipeline-animation.svg" alt="Animated plain-language walkthrough of the full PixAR-Lite pipeline: data, Stages A, B, C and D." width="860">
 
 </div>
 
