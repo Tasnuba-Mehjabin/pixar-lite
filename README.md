@@ -32,8 +32,6 @@
 12. [Future Work](#12-future-work)
 13. [Citation](#13-citation)
 14. [References](#14-references)
-15. [License and Contact](#15-license-and-contact)
-
 ---
 
 ## 1. Overview
