@@ -29,8 +29,7 @@
 9. [Evaluation Protocol](#10-evaluation-protocol)
 10. [Limitations](#11-limitations)
 11. [Future Work](#12-future-work)
-12. [Citation](#13-citation)
-13. [References](#14-references)
+12. [References](#14-references)
 ---
 
 ## 1. Overview
@@ -313,22 +312,6 @@ We read the results as **consistent evidence, not proof**.
 - **Sharper hybrid samples.** Test a PixelCNN decoder on top of the VQ-VAE, which may sharpen samples at a cost in speed.
 - **Fairer speed comparison and conditioning.** Add key-value caching for the Transformer code writer, and a class-conditional hybrid.
 - **Stretch goal.** VQ-VAE with a PixelCNN prior on CIFAR-10 (8x8 grid).
-
----
-
-## 13. Citation
-
-If you use this work, please cite it as:
-
-```bibtex
-@misc{pixarlite2026,
-  title  = {PixAR-Lite: Fast and Sharp Image Generation by Compressing First},
-  author = {Tasnuba Mehjabin},
-  year   = {2026},
-  note   = {Generative AI report},
-  url    = {https://github.com/Tasnuba-Mehjabin/pixar-lite}
-}
-```
 
 ---
 
